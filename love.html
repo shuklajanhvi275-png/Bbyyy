@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Brush Script MT', cursive;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7, #fad0c4);
+    background-size: 400% 400%;
+    animation: bg 10s infinite;
+}
+
+@keyframes bg {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+#openScreen, #letterScreen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+
+#letterScreen { display: none; }
+
+.title {
+    font-size: 28px;
+    color: #ff4d6d;
+    text-shadow: 0 0 15px #ff4d6d, 0 0 30px pink;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+.paper {
+    width: 90%;
+    max-width: 600px;
+    height: 85vh;
+    background: rgba(255,255,255,0.92);
+    padding: 25px;
+    border-radius: 20px;
+    overflow-y: auto;
+}
+
+.text {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #5a2a2a;
+    white-space: pre-wrap;
+}
+
+/* HEARTS */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+}
+
+/* BURST */
+.burst {
+    position: absolute;
+    animation: burst 1s forwards;
+}
+
+@keyframes burst {
+    to {transform: scale(2); opacity:0;}
+}
+
+/* KISS */
+.kiss {
+    position: absolute;
+    font-size: 24px;
+    animation: kissFloat 4s linear forwards;
+}
+
+@keyframes kissFloat {
+    0% {transform: translateY(100vh); opacity:1;}
+    100% {transform: translateY(-10vh); opacity:0;}
+}
+
+#bigKiss {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 60px;
+    transition: 0.5s;
+}
+
+#bigKiss.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+</style>
+
+</head>
+
+<body onclick="burstHearts(event)">
+
+<!-- OPEN SCREEN -->
+<div id="openScreen">
+    <div class="title">
+        💖 For My Love 💖<br>
+        A piece of my heart just for you 🥺✨
+    </div>
+    <button onclick="openLetter()">💌 Open Your Letter</button>
+</div>
+
+<!-- LETTER -->
+<div id="letterScreen">
+    <div class="paper">
+        <div id="typedText" class="text"></div>
+    </div>
+</div>
+
+<!-- BIG KISS -->
+<div id="bigKiss">💋💋💋</div>
+
+<script>
+
+const text = `Happppppyyyyy Biiirthhhdaaayyyyy myyyy loveeeee 🥺🎂💖💖💖
+
+I don’t even know how to begin because whatever I feel for you is just sooo sooo sooo much that words always feel less 😭❤️✨. Myyy bbuuuu, you came into my life so unexpectedly, like the most beautiful surprise I never even knew I needed 💞. And slowly… without me even realizing… you became my habit, my happiness, my comfort, my everything 🥺💘.
+
+Every single moment with you feels so special to me 🥹💕. Even if it’s just a message from you, even if it’s just a call… it makes my whole day better 😭💞. Myyy jaaannnnn, you bring so much happiness into my life that I can’t even explain it in words 💖✨.
+
+Sometimes I miss you sooo sooo sooo much that it literally hurts deep inside 😔💌. I just wish I could hug you tighttttt, hold your hand, and never let you go 🤗💘. Myyy bbyyyyy, distance is hard but still… you make it feel worth it every single day 💞✨.
+
+There are so many things I love about you 😭💕. The way you care for me, the way you understand me, the way you stay with me even in difficult times 🥺💞. Myyy hubbbieeee, you are not just my love… you are my peace, my safe place, my home 🏡❤️.
+
+Sometimes I just sit and think… how lucky I am to have you 😭💖. Because you are truly the best thing that ever happened to me 🥹💕. Myyy bacchaaaa, you make my life so much more beautiful just by being in it 💘✨.
+
+I dream about our future all the time 🥺💞. A life where we are together, no distance, no waiting… just you and me forever 💖✨. I want to laugh with you, live with you, and love you more every single day 😭💘.
+
+I promise you something from my heart 🥹💕. No matter what happens, I will always stay with you 💞. I will always choose you, love you, and never leave you 😭💖.
+
+I lovvvvveeeee youuuuu sooo sooo sooo muchhhhh 💋💖😭. I lovvvvveeeee youuuuu endlesslyyyy, foreverrrrr, alwaysssss 💘♾️✨.
+
+Forever yours 💌💖`;
+
+function openLetter(){
+    document.getElementById("openScreen").style.display="none";
+    document.getElementById("letterScreen").style.display="flex";
+    typeWriter();
+    createHearts();
+}
+
+/* TYPING */
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,20);
+    } else {
+        showKiss();
+    }
+}
+
+/* KISS EFFECT AFTER LETTER */
+function showKiss(){
+    document.getElementById("bigKiss").classList.add("show");
+
+    setInterval(()=>{
+        let k=document.createElement("div");
+        k.className="kiss";
+        k.innerHTML="💋";
+        k.style.left=Math.random()*100+"vw";
+        document.body.appendChild(k);
+        setTimeout(()=>k.remove(),4000);
+    },200);
+}
+
+/* HEARTS */
+function createHearts(){
+    setInterval(()=>{
+        let h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="💖";
+        h.style.left=Math.random()*100+"vw";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),6000);
+    },300);
+}
+
+/* TAP BURST */
+function burstHearts(e){
+    for(let i=0;i<6;i++){
+        let h=document.createElement("div");
+        h.className="burst";
+        h.innerHTML="💖";
+        h.style.left=e.clientX+"px";
+        h.style.top=e.clientY+"px";
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(),1000);
+    }
+}
+
+</script>
+
+</body>
+</html>
